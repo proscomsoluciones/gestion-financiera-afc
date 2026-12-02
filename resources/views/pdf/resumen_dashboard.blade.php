@@ -211,29 +211,6 @@
         </tfoot>
     </table>
 
-    {{-- 4. ARFA --}}
-    <div class="section-title">4. Distribución ARFA V Región vs Asociación</div>
-    <table style="width: 102%; margin-left: -5px; border-collapse: separate; border-spacing: 5px 0;">
-        <tr>
-            <td class="kpi" style="width: 33.3%; background-color: #fffbeb; border: 1.5px solid #f59e0b;">
-                <span class="kpi-label" style="color: #92400e;">Corresponde a ARFA V Región</span>
-                <span class="kpi-value" style="color: #78350f;">{{ $clp($arfa['total_arfa_overall']) }}</span>
-                <span class="kpi-sub">Pases: {{ $clp($arfa['total_arfa_pases']) }} · Inscripciones: {{ $clp($arfa['total_arfa_inscripciones']) }}</span>
-            </td>
-            <td class="kpi" style="width: 33.3%; background-color: #f0fdf4; border: 1.5px solid #10b981;">
-                <span class="kpi-label" style="color: #047857;">Queda para la Asociación</span>
-                <span class="kpi-value" style="color: #065f46;">{{ $clp($arfa['total_afc_overall']) }}</span>
-                <span class="kpi-sub">Margen pases: {{ $clp($arfa['total_afc_pases']) }} · Inscripciones: {{ $clp($arfa['total_afc_inscripciones']) }}</span>
-            </td>
-            @php $arfaBal = $kpis['arfa_balance']; @endphp
-            <td class="kpi" style="width: 33.3%; background-color: {{ $arfaBal['pending'] > 0 ? '#fff1f2' : '#f8fafc' }}; border: 1.5px solid {{ $arfaBal['pending'] > 0 ? '#f43f5e' : '#cbd5e1' }};">
-                <span class="kpi-label" style="color: {{ $arfaBal['pending'] > 0 ? '#9f1239' : '#475569' }};">Pendiente por pagar a ARFA</span>
-                <span class="kpi-value" style="color: {{ $arfaBal['pending'] > 0 ? '#be123c' : '#334155' }};">{{ $clp($arfaBal['pending']) }}</span>
-                <span class="kpi-sub">Acumulado · Corresponde: {{ $clp($arfaBal['owed']) }} · Pagado: {{ $clp($arfaBal['paid']) }}</span>
-            </td>
-        </tr>
-    </table>
-
     {{-- FIRMAS --}}
     <table style="width: 100%; margin-top: 45px; text-align: center; page-break-inside: avoid;">
         <tr>
