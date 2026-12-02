@@ -266,7 +266,22 @@ export default function Dashboard({
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                        <a
+                            href={route(
+                                'dashboard.summary-pdf',
+                                Object.fromEntries(
+                                    Object.entries(filters || {}).filter(([, v]) => v !== undefined && v !== null && v !== ''),
+                                ),
+                            )}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Descargar resumen del dashboard en PDF (con los filtros aplicados)"
+                            className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-600 hover:text-white transition"
+                        >
+                            <FileText className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                            Resumen PDF
+                        </a>
                         {can('transactions.view') && (
                             <Link
                                 href={route('transactions.index')}

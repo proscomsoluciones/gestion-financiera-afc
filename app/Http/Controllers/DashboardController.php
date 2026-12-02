@@ -6,6 +6,8 @@ use App\Models\Club;
 use App\Models\Setting;
 use App\Models\Transaction;
 use App\Services\TributeStatusService;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -16,6 +18,46 @@ class DashboardController extends Controller
      * Display executive financial dashboard with KPIs and Charts.
      */
     public function index(Request $request): Response
+    {
+        return Inertia::render('Dashboard', $this->buildDashboardData($request));
+    }
+
+    /**
+     * Resumen ejecutivo del dashboard en PDF (mismos datos y filtros que la pantalla).
+     */
+    public function downloadSummaryPdf(Request $request)
+    {
+        $data = $this->buildDashboardData($request);
+        $filters = $data['filters'];
+
+        $months = ['01' => 'Enero', '02' => 'Febrero', '03' => 'Marzo', '04' => 'Abril', '05' => 'Mayo', '06' => 'Junio',
+            '07' => 'Julio', '08' => 'Agosto', '09' => 'Septiembre', '10' => 'Octubre', '11' => 'Noviembre', '12' => 'Diciembre'];
+
+        if (!empty($filters['start_date']) && !empty($filters['end_date'])) {
+            $periodTitle = 'Del '.Carbon::parse($filters['start_date'])->format('d-m-Y').' al '.Carbon::parse($filters['end_date'])->format('d-m-Y');
+        } elseif (!empty($filters['month_filter'])) {
+            $parts = explode('-', $filters['month_filter']);
+            $m = str_pad(end($parts), 2, '0', STR_PAD_LEFT);
+            $y = count($parts) === 2 ? $parts[0] : '2026';
+            $periodTitle = ($months[$m] ?? $m).' '.$y;
+        } else {
+            $periodTitle = 'Temporada 2026';
+        }
+
+        $pdf = Pdf::loadView('pdf.resumen_dashboard', array_merge($data, [
+            'periodTitle' => $periodTitle,
+            'generatedAt' => Carbon::now('America/Santiago')->format('d-m-Y H:i'),
+        ]));
+
+        $fileName = 'Resumen_Financiero_AFC_'.str_replace(' ', '_', $periodTitle).'.pdf';
+
+        return $pdf->stream($fileName);
+    }
+
+    /**
+     * Calcula todos los datos que muestra el dashboard según los filtros del request.
+     */
+    private function buildDashboardData(Request $request): array
     {
         // Date Filtering Inputs
         $startDate = $request->input('start_date');
@@ -155,7 +197,7 @@ class DashboardController extends Controller
         $institutional = Setting::getInstitutionalData();
         $totalClubsCount = Club::where('is_active', true)->count();
 
-        return Inertia::render('Dashboard', [
+        return [
             'kpis' => [
                 'total_income' => $totalIncome,
                 'total_expense' => $totalExpense,
@@ -183,7 +225,7 @@ class DashboardController extends Controller
             'recent_transactions' => $recentTransactions,
             'institutional' => $institutional,
             'filters' => $request->only(['month_filter', 'start_date', 'end_date', 'tribute_period']),
-        ]);
+        ];
     }
 
     /**
