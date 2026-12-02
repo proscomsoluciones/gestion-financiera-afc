@@ -211,18 +211,19 @@
         </tfoot>
     </table>
 
-    {{-- FIRMAS --}}
-    <table style="width: 100%; margin-top: 45px; text-align: center; page-break-inside: avoid;">
+    {{-- FIRMAS: espacio amplio para firmar; se reduce si el flujo mensual tiene más meses, para no pasar a otra página --}}
+    @php $signatureSpace = max(70, 300 - max(0, count($chart) - 4) * 24); @endphp
+    <table style="width: 100%; margin-top: {{ $signatureSpace }}px; text-align: center; page-break-inside: avoid;">
         <tr>
             <td style="width: 50%; padding: 0 30px;">
                 <div style="border-top: 1.5px solid #1e3a8a; margin-bottom: 4px;"></div>
                 <strong style="text-transform: uppercase; font-size: 9px;">{{ $institutional['treasurer_name'] ?? 'Tesorero General' }}</strong><br>
-                <span class="muted">Tesorero General</span>
+                <span class="muted">Tesorero</span>
             </td>
             <td style="width: 50%; padding: 0 30px;">
                 <div style="border-top: 1.5px solid #1e3a8a; margin-bottom: 4px;"></div>
                 <strong style="text-transform: uppercase; font-size: 9px;">{{ $institutional['president_name'] ?? 'Presidente General' }}</strong><br>
-                <span class="muted">Presidente General</span>
+                <span class="muted">Presidente</span>
             </td>
         </tr>
     </table>
